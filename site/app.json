@@ -1,0 +1,9 @@
+{
+  "name": "GIMP",
+  "version": "3.2.8",
+  "tagline": "Edit. Paint. Refine.",
+  "intro": "The full GIMP interface, available in a private browser session. Edit photographs, build layered compositions and export finished images with the native editor.",
+  "format": ".xcf",
+  "accent": "#98dbbd",
+  "tint": "#172c26"
+}

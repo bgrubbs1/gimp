@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "app": "gimp",
+  "variant": "normal",
+  "personal_account": "bgrubbs1",
+  "native_workflow": {
+    "copilot_tool": "check_server",
+    "copilot_result": "PASS; GIMP 3.2.8 native plugin connection",
+    "native_acceptance": "PASS",
+    "tools_discovered": 86,
+    "synthetic_workflow": "160x120 canvas; two layers; XCF save/reopen retaining layers; PNG export; reopened image observed in native GUI"
+  },
+  "copilot_verification": "Separate web-copilot branch tested with the shared native engine; normal app use does not require AI.",
+  "scope": "Recorded native workflows plus bounded read-only Copilot calls. No exhaustive upstream feature test or model-driven editing test. No internal work service was contacted.",
+  "verified_at": "2026-12-12T14:00:40.671367-05:00"
+}
