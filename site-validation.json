@@ -1,0 +1,56 @@
+{
+  "verified_date": "2026-12-12",
+  "scope": "observed native and actual official Copilot checks; synthetic data only",
+  "transport_tests": {
+    "passed": 4
+  },
+  "compose_config": "PASS",
+  "pages": "built and HTTP 200; static launcher only",
+  "application": {
+    "app": "gimp",
+    "branch": "site-copilot-upstream",
+    "commit": "b6da9bef32d837dd637dba5976e9cafea9a40243",
+    "native_version": "3.2.8",
+    "native_acceptance": "PASS",
+    "native_tools": 86,
+    "native_workflow": [
+      "create 160x120 image",
+      "create blue layer",
+      "save XCF",
+      "export PNG",
+      "return MCP image",
+      "check dimensions and SHA256"
+    ],
+    "browser_gui": "Observed GIMP 3.2.8; 160x120 image with three layers and yellow Copilot verified layer",
+    "copilot": {
+      "client": "official VS Code Codespaces Chat",
+      "reported_included_model": "MAI Code 2 Flash",
+      "permissions": "Allow Once per tool; Manual permissions retained",
+      "executed_tools": [
+        "check_server",
+        "list_images",
+        "create_layer",
+        "get_image_metadata"
+      ],
+      "requested_layer": "Copilot verified",
+      "fill": "#ffcc00",
+      "state": "PASS",
+      "verified_dimensions": [
+        160,
+        120
+      ],
+      "verified_layer": "Copilot verified - 160x120, visible, 100 percent opacity, NORMAL, #ffcc00"
+    },
+    "native_roundtrip": {
+      "state": "PASS",
+      "method": "upstream open_image reopened saved XCF; checked 160x120 and two retained layers",
+      "commit": "051643f87f8722145de83d95e611b86bf26b4c2e",
+      "folder": "/workspace/.creative-runs/upstream-aa3c21a0aa2940d4b4cd246ebcdec239"
+    }
+  },
+  "limits": [
+    "work-PC access not tested",
+    "heavy rendering and GPU performance not tested",
+    "Copilot outputs still require review"
+  ]
+}
