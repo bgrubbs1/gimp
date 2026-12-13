@@ -1,6 +1,6 @@
 # GIMP browser editor
 
-Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot acceptance is in progress; the existing root launcher remains unchanged.
+Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot photo import, window vision, layer editing and XCF save/change/reopen passed, with matching file fingerprints. The existing root launcher remains unchanged. [Verification receipt](native/verification/browser-status.json).
 
 ```mermaid
 flowchart LR
@@ -14,10 +14,10 @@ flowchart LR
 ```
 
 - `native/` — interface, isolated runtime bootstrap and explicit Copilot bridge.
-- `native/verification/` — completed application tests, separate from browser acceptance.
+- `native/verification/` — completed application tests, and official browser acceptance.
 - `vscode-extension/` — official language-model tools, approvals and panel connection.
 - `native/README.md` — architecture, upstream source, completed tests and limitations.
 
 There is no embedded API key or bundled AI service. The app is independent from the Blender and Inkscape repositories. The GIMP guest has no external network and no access to your desktop files unless you choose a file to import.
 
-Usage after the runtime is packaged: install this repository's extension in a supported official VS Code browser client, run **GIMP: Open Browser Editor**, launch the app, then choose **Connect Copilot**. Source alone is not a completed deployment; see the verification status above.
+Usage: install this repository's extension in a supported official VS Code browser client, run **GIMP: Open Browser Editor**, launch the app, then choose **Connect Copilot**. Use a new chat after connecting so Copilot discovers the current tools.
