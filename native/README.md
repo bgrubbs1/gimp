@@ -1,5 +1,7 @@
 # GIMP browser runtime candidate
 
+**Current startup blocker:** repeated fresh browser launches ended in a native GIMP segmentation fault before tools became ready. Earlier photo editing, XCF save/reopen and reload-persistence tests passed, but startup is not reliable. This remains experimental and is not ready for routine use.
+
 This is the complete GIMP 3.0.4 interface running inside an offline Linux guest on the client. The unkernel Linux kernel is WebAssembly; GIMP itself is an unmodified ARM64 program translated by that runtime. This is not a direct GIMP-to-WebAssembly build and is not desktop streaming.
 
 The current candidate requires an updated desktop Chrome or Edge browser, isolated browser memory, approximately 2 GiB guest memory and persistent browser storage. Its compressed application image is approximately 363 MiB, fetched in verified 8 MiB shards as needed. Cold startup has taken several minutes in SDK tests; no smooth-performance claim is made.
