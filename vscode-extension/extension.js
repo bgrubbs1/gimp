@@ -1,7 +1,7 @@
 // Usage: run "GIMP: Open Browser Editor", launch GIMP, then choose Connect Copilot.
 const vscode = require('vscode');
 const APP_ORIGIN = 'https://bgrubbs1.github.io';
-const APP_URL = `${APP_ORIGIN}/gimp/native/?editor=0.1.1`;
+const APP_URL = `${APP_ORIGIN}/gimp/native/?editor=0.1.2`;
 let panel, channel, connected = false;
 const pending = new Map();
 
@@ -50,7 +50,7 @@ function activate(context) {
     panel.webview.html = `<!doctype html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://bgrubbs1.github.io; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
-<style nonce="${nonce}">html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#202020;color:#ddd;font:12px system-ui}iframe{width:100%;height:calc(100% - 28px);border:0}footer{height:28px;display:flex;align-items:center;padding:0 10px;gap:12px}button{font:inherit;color:inherit;background:#333;border:1px solid #777;border-radius:3px;cursor:pointer}</style>
+<style nonce="${nonce}">html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#202020;color:#ddd;font:12px system-ui}iframe{width:100%;height:calc(100% - 28px);border:0}footer{height:28px;display:flex;align-items:center;padding:0 10px;gap:12px}button{font:inherit;color:inherit;background:#333;border:1px solid #777;border-radius:3px;cursor:pointer}</style>
 </head><body>
 <iframe id="gimp" title="GIMP running locally in the browser" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-pointer-lock"></iframe>
 <footer><span id="status">GIMP view loading…</span><button id="copilot">Show Copilot</button></footer>

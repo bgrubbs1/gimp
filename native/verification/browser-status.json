@@ -36,5 +36,22 @@
     "Cross-device storage sync is not provided."
   ],
   "browser_reload_persistence": "passed: full browser reload, fresh guest boot, list/open/inspect through official personal Copilot",
-  "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9"
+  "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9",
+  "pixel_edit": {
+    "method": "duplicate then Gimp.Image.scale(512,346)",
+    "width": 512,
+    "height": 346,
+    "layer": "Public_Duck_Resampled",
+    "saved_name": "public-duck-resampled-20261213.xcf",
+    "bytes": 152354,
+    "sha256": "3ef12cee492489d06c8fbb9a24b58678255c456bdd98f8fce810f8ac36d7014f",
+    "original_project_overwritten": false
+  },
+  "display_idle_fix": {
+    "baseline_timeout_seconds": 600,
+    "fixed_timeout_seconds": 0,
+    "startup_flags": "-s 0 -dpms",
+    "fresh_sdk_boot_and_input": "passed",
+    "browser_idle_acceptance": "pending new runtime launch"
+  }
 }

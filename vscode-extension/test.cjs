@@ -48,7 +48,7 @@ vm.runInNewContext(script, {
   document: { getElementById: id => elements[id] }, window: { addEventListener: (_type, handler) => { windowReceive = handler; } },
   acquireVsCodeApi: () => ({ postMessage: message => forwarded.push(message) }),
 });
-assert.equal(elements.gimp.src, 'https://bgrubbs1.github.io/gimp/native/?editor=0.1.1');
+assert.equal(elements.gimp.src, 'https://bgrubbs1.github.io/gimp/native/?editor=0.1.2');
 elements.gimp.onload(); assert.equal(childMessages[0][1], 'https://bgrubbs1.github.io');
 const event = { origin: 'https://bgrubbs1.github.io', source, data: { type: 'gimp-bridge-connection', channel, connected: true } };
 windowReceive({ ...event, origin: 'https://other.test' });

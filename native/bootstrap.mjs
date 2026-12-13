@@ -29,7 +29,7 @@ try {
     vm=await sdk.createKernel({worker:true,distro:new URL('./runtime/gimp.erofs',location.href).href,memoryMiB:2048,display:{width:1200,height:800},disks:[{kind:'data',template:'bundled',backend:'opfs',name:'gimp-browser-projects',version:'v1'}]});
     adapter=createGimpAdapter({vm,canvas,crypto,MemoryFs:sdk.MemoryFs});
     const run=async script=>{const r=await vm.exec('sh',['-c',script],{user:'root'});if(r.exitCode)throw Error(String(r.stderr||r.stdout).slice(-1000));return r;};
-    await run('mkdir -p /home/user/projects; Xorg :0 -nolisten tcp >/tmp/xorg.log 2>&1 &');
+    await run('mkdir -p /home/user/projects; Xorg :0 -s 0 -dpms -nolisten tcp >/tmp/xorg.log 2>&1 &');
     await run('DISPLAY=:0 openbox >/tmp/openbox.log 2>&1 &');
     await run('DISPLAY=:0 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
     canvas.hidden=false;byId('launch').hidden=true;byId('launch').style.display='none';
