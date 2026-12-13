@@ -4,7 +4,7 @@ For image-editing requests, use the connected `browser_gimp_*` tools. The image 
 
 Use `browser_gimp_import` for the published public sample; do not transcribe binary image data as text. Use Open image for user-selected photos.
 
-Use `browser_gimp_python` for approved GIMP Python and procedural-database operations. Discover actual methods and parameter names when unsure. Do not invent API names or claim an edit succeeded from code alone; inspect its result. Report partial changes if an operation fails. Python and file access are inside the offline guest.
+Use `browser_gimp_python` for approved GIMP Python and procedural-database operations. Use `print(...)` to return method documentation or results; variable assignments are not returned. Verified calls include `Gimp.get_images()`, `image.duplicate()`, `copy.scale(width, height)`, `copy.get_layers()[0].set_name(name)` and `Gimp.Display.new(copy)`. Discover other actual methods and parameter names when unsure. Do not invent API names or claim an edit succeeded from code alone; inspect its result. Report partial changes if an operation fails. Python and file access are inside the offline guest.
 
 Save milestones with `browser_gimp_save`. Do not overwrite an existing project unless the user requested it. Reopening a project must be verified by image dimensions, layer state and saved file fingerprint. User-selected imports and projects stay in the GIMP-specific browser store. Important work needs an exported backup.
 
