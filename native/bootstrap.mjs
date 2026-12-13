@@ -42,7 +42,7 @@ try {
     vm=await sdk.createKernel({worker:true,distro:new URL('./runtime/gimp.erofs',location.href).href,memoryMiB:2048,display:{width:1200,height:800},disks:[{kind:'data',template:'bundled',backend:'opfs',name:'gimp-browser-projects',version:'v1'}]});
     adapter=createGimpAdapter({vm,canvas,crypto,MemoryFs:sdk.MemoryFs});byId('diagnostics').disabled=false;
     const run=async script=>{const r=await vm.exec('sh',['-c',script],{user:'root'});if(r.exitCode)throw Error(String(r.stderr||r.stdout).slice(-1000));return r;};
-    await run('mkdir -p /home/user/projects; Xorg :0 -s 0 -dpms -nolisten tcp >/tmp/xorg.log 2>&1 &');
+    await run('mkdir -p /home/user/projects; Xorg :0 -nolisten tcp >/tmp/xorg.log 2>&1 &');
     await run('DISPLAY=:0 openbox >/tmp/openbox.log 2>&1 &');
     await run('DISPLAY=:0 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
     canvas.hidden=false;byId('launch').hidden=true;byId('launch').style.display='none';
@@ -62,6 +62,20 @@ try {
     const deadline=Date.now()+600000;let ready=false;
     while(Date.now()<deadline){try{const r=await adapter.call({type:'check_server'});if(r.running){ready=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,1500));}
     if(!ready)throw Error('GIMP started but its tools did not become ready within ten minutes. Reload to retry.');
+    // Configure idle behavior after the native display and GIMP are running.
+    const awake=await vm.exec('python3',['-c',`import ctypes
+x=ctypes.CDLL('libX11.so.6');x.XOpenDisplay.restype=ctypes.c_void_p;x.XOpenDisplay.argtypes=[ctypes.c_char_p]
+d=x.XOpenDisplay(b':0')
+if not d:raise RuntimeError('Application display is unavailable')
+x.XSetScreenSaver.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int];x.XSetScreenSaver(d,0,0,2,2)
+e=ctypes.CDLL('libXext.so.6');e.DPMSQueryExtension.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_int),ctypes.POINTER(ctypes.c_int)]
+a=ctypes.c_int();b=ctypes.c_int()
+if e.DPMSQueryExtension(d,ctypes.byref(a),ctypes.byref(b)):
+ e.DPMSDisable.argtypes=[ctypes.c_void_p];e.DPMSDisable(d)
+x.XSync.argtypes=[ctypes.c_void_p,ctypes.c_int];x.XSync(d,0)
+x.XCloseDisplay.argtypes=[ctypes.c_void_p];x.XCloseDisplay(d)
+`],{user:'root'});
+    if(awake.exitCode)throw Error('Display setup failed: '+(awake.stderr||awake.stdout));
     bridge.start(adapter);byId('diagnostics').hidden=true;byId('import').disabled=false;byId('copilot-status').textContent='GIMP ready. Connect Copilot when needed.';
    }catch(error){byId('reload').hidden=false;status.textContent=error.message;byId('copilot-status').textContent=error.message;byId('launch').hidden=false;byId('launch').style.display='grid';}
   };
