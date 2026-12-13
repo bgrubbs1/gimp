@@ -1,0 +1,167 @@
+{
+  "name": "gimp-browser-editor",
+  "displayName": "GIMP Browser Editor",
+  "description": "Control isolated browser GIMP from official personal Copilot.",
+  "version": "0.1.0",
+  "publisher": "bgrubbs1",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "browser": "./extension.js",
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Document control requires a trusted workspace."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gimpBrowser.open",
+        "title": "GIMP: Open Browser Editor",
+        "icon": "$(preview)"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "browser_gimp_inspect",
+        "toolReferenceName": "browserGIMPScene",
+        "displayName": "Inspect Browser GIMP",
+        "userDescription": "Inspect Browser GIMP",
+        "modelDescription": "Read actual active-image metadata from the connected isolated browser GIMP guest: dimensions, layers, color precision and file information. Use this browser instance when connected.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_view",
+        "toolReferenceName": "browserGIMPView",
+        "displayName": "See Browser GIMP",
+        "userDescription": "See Browser GIMP",
+        "modelDescription": "Return an actual PNG of the GIMP application window drawn by the offline browser guest, excluding the surrounding editor and Copilot pane.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_python",
+        "toolReferenceName": "browserGimpPython",
+        "displayName": "Run Python in Browser GIMP",
+        "userDescription": "Edit browser GIMP with Python",
+        "modelDescription": "Run approved Python using Gimp, Gio and GEGL in the connected browser guest. It can edit images and guest files; the guest has no external network or access to host files. Inspect and view afterward. Partial changes may remain if a command fails.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 16000
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_projects",
+        "toolReferenceName": "browserGIMPProjects",
+        "displayName": "List Browser GIMP Projects",
+        "userDescription": "List Browser GIMP Projects",
+        "modelDescription": "List .blend projects saved in this browser origin. These are browser files, not repository or Codespace files.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_save",
+        "toolReferenceName": "browserGIMPSave",
+        "displayName": "Save Browser GIMP Project",
+        "userDescription": "Save Browser GIMP Project",
+        "modelDescription": "Save the current document to this browser project store as SVG. Existing names need overwrite=true.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.blend$",
+              "description": "Project file name ending in .xcf, without folders."
+            },
+            "overwrite": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_open",
+        "toolReferenceName": "browserGIMPOpen",
+        "displayName": "Open Browser GIMP Project",
+        "userDescription": "Open Browser GIMP Project",
+        "modelDescription": "Open a saved SVG from this browser project store. Replaces unsaved document changes; ask before replacing important work.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(preview)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.blend$",
+              "description": "Project file name ending in .xcf, without folders."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bgrubbs1/gimp"
+  },
+  "files": [
+    "extension.js",
+    "README.md",
+    "COPYING"
+  ]
+}
