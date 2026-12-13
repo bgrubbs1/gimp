@@ -1,7 +1,7 @@
 // Usage: run "GIMP: Open Browser Editor", launch GIMP, then choose Connect Copilot.
 const vscode = require('vscode');
 const APP_ORIGIN = 'https://bgrubbs1.github.io';
-const APP_URL = `${APP_ORIGIN}/gimp/native/?editor=0.1.0`;
+const APP_URL = `${APP_ORIGIN}/gimp/native/?editor=0.1.1`;
 let panel, channel, connected = false;
 const pending = new Map();
 
@@ -109,6 +109,7 @@ function activate(context) {
     browser_gimp_projects: ['projects', 'List saved browser GIMP projects'],
     browser_gimp_save: ['save', 'Save browser GIMP project'],
     browser_gimp_open: ['open', 'Open browser GIMP project'],
+    browser_gimp_import: ['import', 'Import public photo in browser GIMP'],
   };
   for (const [name, [operation, title]] of Object.entries(operations)) {
     context.subscriptions.push(vscode.lm.registerTool(name, {
@@ -116,7 +117,8 @@ function activate(context) {
         const input = options.input || {};
         const message = new vscode.MarkdownString();
         if (operation === 'python') message.appendText('Run this Python in the isolated browser GIMP guest? It can change images and guest files.').appendCodeblock(input.code || '', 'python');
-        else if (operation === 'open') message.appendText(`Open ${input.name}? Unsaved document changes will be replaced.`);
+        else if (operation === 'open') message.appendText(`Open ${input.name}? This opens another image and preserves existing images.`);
+        else if (operation === 'import') message.appendText(`Import public sample ${input.name} directly from this repository's published assets?`);
         else if (operation === 'save') message.appendText(`Save ${input.name} in this browser's project storage?${input.overwrite ? ' Overwrite is explicitly enabled.' : ''}`);
         else if (operation === 'screenshot') message.appendText('Send an image of the GIMP canvas to your personal Copilot chat?');
         else message.appendText(`${title} using the connected browser instance?`);

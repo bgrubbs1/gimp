@@ -1,5 +1,9 @@
-# Public-photo Copilot control fixture
+# Public photo command test
 
-[Original photograph](https://www.pexels.com/photo/yellow-duck-toy-590750/) by NEOSiAM 18+ ([Pexels license](https://www.pexels.com/license/)). The fixture embeds a 192x130 JPEG preview for a bounded browser Python tool call. The full 1024x693 public JPEG was separately opened by the browser GUI and the application SDK.
+Photo: [Yellow duck toy](https://www.pexels.com/photo/yellow-duck-toy-590750/) by NEOSiAM18+, under the Pexels license.
 
-Usage: read `import-public-duck.py`, run its code once with `browser_gimp_python`, then inspect and view the actual GIMP window. It creates a uniquely named file and image rather than overwriting existing projects. This is a 2D control test. The separate Blender example records the Hunyuan3D reconstruction experiment.
+In connected browser GIMP, ask personal Copilot to use `browser_gimp_import` with `name: public-duck.jpg`, then inspect and view the image. The browser copies the original JPEG bytes and verifies SHA256 before GIMP opens it. The model never transcribes binary data.
+
+Next rename the active layer, save a new XCF, change the layer name again, reopen the saved XCF, and check its dimensions, layer name and fingerprint. Do not overwrite existing work.
+
+The earlier base64-in-Python prompt failed because generated text dropped eight encoded characters. It was replaced by direct image transfer. This is a 2D image control test; Hunyuan inference and Blender handle the separate 3D workflow.

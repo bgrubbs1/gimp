@@ -1,6 +1,6 @@
 # GIMP browser editor
 
-Independent GIMP interface with official personal Copilot tools. This branch contains an experimental client-side runtime candidate; the existing Pages launcher remains unchanged while browser acceptance is pending.
+Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot acceptance is in progress; the existing root launcher remains unchanged.
 
 ```mermaid
 flowchart LR

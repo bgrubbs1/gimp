@@ -27,7 +27,7 @@ try {
    try {
     const canvas=byId('gimp-canvas'),ctx=canvas.getContext('2d');
     vm=await sdk.createKernel({worker:true,distro:new URL('./runtime/gimp.erofs',location.href).href,memoryMiB:2048,display:{width:1200,height:800},disks:[{kind:'data',template:'bundled',backend:'opfs',name:'gimp-browser-projects',version:'v1'}]});
-    adapter=createGimpAdapter({vm,canvas,crypto});
+    adapter=createGimpAdapter({vm,canvas,crypto,MemoryFs:sdk.MemoryFs});
     const run=async script=>{const r=await vm.exec('sh',['-c',script],{user:'root'});if(r.exitCode)throw Error(String(r.stderr||r.stdout).slice(-1000));return r;};
     await run('mkdir -p /home/user/projects; Xorg :0 -nolisten tcp >/tmp/xorg.log 2>&1 &');
     await run('DISPLAY=:0 openbox >/tmp/openbox.log 2>&1 &');
@@ -58,13 +58,8 @@ try {
    byId('import').disabled=true;byId('copilot-status').textContent='Opening '+file.name+'…';
    try{
     if(file.size>32*1024*1024)throw Error('Choose an image smaller than 32 MiB for this experimental runtime.');
-    const mem=new sdk.MemoryFs();mem.writeFile('/image',new Uint8Array(await file.arrayBuffer()));
-    const mounted=await vm.mount('/mnt/image-upload',mem,{readOnly:true});
-    try{const name=file.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-90);const path='/home/user/projects/import-'+crypto.randomUUID()+'-'+name;
-     const result=await vm.exec('cp',['/mnt/image-upload/image',path],{user:'root'});if(result.exitCode)throw Error(result.stderr);
-     await adapter.call({type:'open_image',params:{file_path:path}});await vm.sync();
-     byId('copilot-status').textContent='Opened '+file.name+'.';
-    }finally{await mounted.unmount();}
+    await adapter.importImage(new Uint8Array(await file.arrayBuffer()),file.name);
+    byId('copilot-status').textContent='Opened '+file.name+'.';
    }catch(error){byId('copilot-status').textContent='Open failed: '+error.message;}finally{event.target.value='';byId('import').disabled=false;}
   };
  }
