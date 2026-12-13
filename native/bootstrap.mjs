@@ -9,8 +9,8 @@ byId('diagnostics').onclick=async()=>{
  const log=byId('startup-log');log.textContent='Reading application startup logs…';byId('startup-dialog').showModal();
  try{
   const result=await vm.exec('python3',['-c',`import pathlib,json
-names=['gimp','openbox','xorg']
-print(json.dumps({name:pathlib.Path('/tmp/'+name+'.log').read_text(errors='replace')[-6000:] if pathlib.Path('/tmp/'+name+'.log').exists() else 'No log yet' for name in names}))`],{user:'root'});
+paths={'gimp':'/tmp/gimp.log','openbox':'/tmp/openbox.log','xorg':'/tmp/xorg.log','input_settings':'/root/.config/GIMP/3.0/devicerc','session_settings':'/root/.config/GIMP/3.0/sessionrc'}
+print(json.dumps({name:pathlib.Path(path).read_text(errors='replace')[-6000:] if pathlib.Path(path).exists() else 'No file' for name,path in paths.items()}))`],{user:'root'});
   if(result.exitCode)throw Error(result.stderr||result.stdout);
   log.textContent=Object.entries(JSON.parse(result.stdout)).map(([name,body])=>name+'\n'+body).join('\n\n');
  }catch(error){log.textContent=error.message;}

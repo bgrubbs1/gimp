@@ -51,13 +51,14 @@
   "display_idle_fix": {
     "baseline_timeout_seconds": 600,
     "fixed_timeout_seconds": 0,
-    "startup_flags": "-s 0 -dpms",
-    "fresh_sdk_boot_and_input": "passed",
+    "startup_flags": "original display startup restored; idle behavior configured through X11 after app readiness",
+    "fresh_sdk_boot_and_input": "passed with post-start X11 settings and timeout 0",
     "browser_idle_acceptance": "pending new runtime launch"
   },
   "installed_extension_version": "0.1.2",
   "startup_stability": {
     "background_cold_start": "one segmentation fault before bridge readiness",
-    "foreground_retry": "in progress"
+    "foreground_retry": "segmentation fault before bridge readiness",
+    "baseline_startup_with_post_ready_idle_configuration": "pending browser verification"
   }
 }
