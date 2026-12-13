@@ -33,7 +33,8 @@
     "Experimental runtime, cold startup takes minutes",
     "Only the named public sample has direct tool import; personal files use Open image",
     "GIMP is a 2D editor; Hunyuan inference is separate",
-    "Cross-device storage sync is not provided."
+    "Cross-device storage sync is not provided.",
+    "A background cold launch crashed; startup stability remains under investigation."
   ],
   "browser_reload_persistence": "passed: full browser reload, fresh guest boot, list/open/inspect through official personal Copilot",
   "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9",
@@ -53,5 +54,10 @@
     "startup_flags": "-s 0 -dpms",
     "fresh_sdk_boot_and_input": "passed",
     "browser_idle_acceptance": "pending new runtime launch"
+  },
+  "installed_extension_version": "0.1.2",
+  "startup_stability": {
+    "background_cold_start": "one segmentation fault before bridge readiness",
+    "foreground_retry": "in progress"
   }
 }
