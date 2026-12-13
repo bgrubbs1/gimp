@@ -2,7 +2,7 @@
   "name": "gimp-browser-editor",
   "displayName": "GIMP Browser Editor",
   "description": "Control isolated browser GIMP from official personal Copilot.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "bgrubbs1",
   "license": "GPL-3.0-or-later",
   "engines": {
@@ -68,7 +68,7 @@
         "toolReferenceName": "browserGimpPython",
         "displayName": "Run Python in Browser GIMP",
         "userDescription": "Edit browser GIMP with Python",
-        "modelDescription": "Run approved Python using Gimp, Gio and GEGL in the connected browser guest. It can edit images and guest files; the guest has no external network or access to host files. Inspect and view afterward. Partial changes may remain if a command fails.",
+        "modelDescription": "Run approved Python using Gimp, Gio and GEGL in the connected browser guest. It can edit images and guest files; the guest has no external network or access to host files. Inspect and view afterward. Partial changes may remain if a command fails. Use print(...) to return results. Call Gimp.displays_flush() after image edits.",
         "canBeReferencedInPrompt": true,
         "icon": "$(preview)",
         "when": "gimpBrowser.connected",
