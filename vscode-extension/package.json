@@ -162,6 +162,6 @@
   "files": [
     "extension.js",
     "README.md",
-    "COPYING"
+    "LICENSE"
   ]
 }
