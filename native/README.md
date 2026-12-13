@@ -10,7 +10,7 @@ The independent extension in `vscode-extension/` registers official VS Code lang
 
 ## Verified so far
 
-An isolated SDK guest running this application created an image and layer, filled it, saved an XCF, and reopened it. A public JPEG was opened at 1024 by 693 pixels, its layer was renamed through the command bridge, and the XCF reopened with that name retained. The published runtime also passed official personal Copilot photo import, actual-window vision, layer editing and XCF save/change/reopen. The saved and reopened XCF fingerprints matched; see [browser verification](verification/browser-status.json). A fresh browser-session reload persistence test remains outstanding, so the existing root launcher is retained.
+An isolated SDK guest running this application created an image and layer, filled it, saved an XCF, and reopened it. A public JPEG was opened at 1024 by 693 pixels, its layer was renamed through the command bridge, and the XCF reopened with that name retained. The published runtime also passed official personal Copilot photo import, actual-window vision, layer editing and XCF save/change/reopen. The saved and reopened XCF fingerprints matched; see [browser verification](verification/browser-status.json). A full browser reload followed by a fresh guest boot also retained the XCF, dimensions, layer name and file fingerprint. Cross-device synchronization is not provided.
 
 ## Upstream and source
 

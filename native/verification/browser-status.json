@@ -32,7 +32,9 @@
   "limitations": [
     "Experimental runtime, cold startup takes minutes",
     "Only the named public sample has direct tool import; personal files use Open image",
-    "Round trip tested within the current browser session; cross-device persistence is not claimed",
-    "GIMP is a 2D editor; Hunyuan inference is separate"
-  ]
+    "GIMP is a 2D editor; Hunyuan inference is separate",
+    "Cross-device storage sync is not provided."
+  ],
+  "browser_reload_persistence": "passed: full browser reload, fresh guest boot, list/open/inspect through official personal Copilot",
+  "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9"
 }
