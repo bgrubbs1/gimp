@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "host": "Personal official VS Code browser editor, existing personal Codespace; application executes client-side",
+  "application_runs_on": "client device",
+  "application_hosted_on": "GitHub Pages static assets",
+  "native_interface_rendered": true,
+  "public_jpeg_opened": true,
+  "pointer_coordinates_corrected_and_dialog_closed": true,
+  "official_copilot_acceptance": "passed for public JPEG import, actual window PNG, layer rename, XCF save/change/reopen",
+  "browser_xcf_roundtrip": "passed",
+  "sdk_xcf_roundtrip": "passed",
+  "production_ready": false,
+  "runtime_version": "GIMP 3.0.4, unkernel 0.3.0-261211-8c60aa6",
+  "extension_version": "0.1.1",
+  "public_photo": {
+    "source": "https://www.pexels.com/photo/yellow-duck-toy-590750/",
+    "width": 1024,
+    "height": 693,
+    "bytes": 20170,
+    "sha256": "d5a4bf466265ad6abed79a622bb2db634920250bfcd647c3e0aa26f82e2af423"
+  },
+  "roundtrip": {
+    "name": "public-duck-roundtrip-20261213-1040.xcf",
+    "bytes": 425956,
+    "save_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9",
+    "open_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9",
+    "restored_layer": "Public_Duck_Copilot",
+    "temporary_layer": "Temporary_After_Save"
+  },
+  "native_pointer_click_verified": true,
+  "actual_photo_visible_to_copilot": true,
+  "limitations": [
+    "Experimental runtime, cold startup takes minutes",
+    "Only the named public sample has direct tool import; personal files use Open image",
+    "GIMP is a 2D editor; Hunyuan inference is separate",
+    "Cross-device storage sync is not provided."
+  ],
+  "browser_reload_persistence": "passed: full browser reload, fresh guest boot, list/open/inspect through official personal Copilot",
+  "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9"
+}

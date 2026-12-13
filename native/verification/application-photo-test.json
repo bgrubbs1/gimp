@@ -1,0 +1,124 @@
+{
+  "0": {
+    "status": "success",
+    "results": {
+      "image_id": 1,
+      "width": 1024,
+      "height": 693,
+      "color_mode": "RGB",
+      "num_layers": 1,
+      "display_opened": true
+    }
+  },
+  "1": {
+    "status": "success",
+    "results": {
+      "basic": {
+        "width": 1024,
+        "height": 693,
+        "base_type": "RGB",
+        "precision": "U8_NON_LINEAR",
+        "resolution_x": 72,
+        "resolution_y": 72,
+        "is_dirty": true
+      },
+      "structure": {
+        "num_layers": 1,
+        "num_channels": 0,
+        "num_paths": 0,
+        "layers": [
+          {
+            "name": "Background",
+            "visible": true,
+            "opacity": 100,
+            "width": 1024,
+            "height": 693,
+            "has_alpha": false,
+            "is_group": false,
+            "layer_type": "RGB",
+            "blend_mode": "NORMAL"
+          }
+        ],
+        "channels": [],
+        "paths": []
+      },
+      "file": {}
+    }
+  },
+  "2": {
+    "status": "success",
+    "results": [
+      "Public duck photo - command verification\n"
+    ]
+  },
+  "3": {
+    "status": "success",
+    "results": {
+      "status": "success",
+      "file_path": "/home/user/projects/public-duck-test.xcf"
+    }
+  },
+  "4": {
+    "status": "success",
+    "results": [
+      "19745884d6b27a24bd3aed526bc29571c07801a75d393a7788a5ddcbb6b21abb\n"
+    ]
+  },
+  "5": {
+    "status": "success",
+    "results": {
+      "image_id": 2,
+      "width": 1024,
+      "height": 693,
+      "color_mode": "RGB",
+      "num_layers": 1,
+      "display_opened": true
+    }
+  },
+  "6": {
+    "status": "success",
+    "results": {
+      "basic": {
+        "width": 1024,
+        "height": 693,
+        "base_type": "RGB",
+        "precision": "U8_NON_LINEAR",
+        "resolution_x": 72,
+        "resolution_y": 72,
+        "is_dirty": true
+      },
+      "structure": {
+        "num_layers": 1,
+        "num_channels": 0,
+        "num_paths": 0,
+        "layers": [
+          {
+            "name": "Public duck photo - command verification",
+            "visible": true,
+            "opacity": 100,
+            "width": 1024,
+            "height": 693,
+            "has_alpha": false,
+            "is_group": false,
+            "layer_type": "RGB",
+            "blend_mode": "NORMAL"
+          }
+        ],
+        "channels": [],
+        "paths": []
+      },
+      "file": {
+        "path": "/home/user/projects/public-duck-test.xcf",
+        "uri": "file:///home/user/projects/public-duck-test.xcf",
+        "basename": "public-duck-test.xcf"
+      }
+    }
+  },
+  "check": {
+    "status": "success",
+    "results": {
+      "running": true,
+      "port": 9877
+    }
+  }
+}
