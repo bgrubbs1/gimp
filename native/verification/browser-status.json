@@ -33,7 +33,8 @@
     "Experimental runtime, cold startup takes minutes",
     "Only the named public sample has direct tool import; personal files use Open image",
     "GIMP is a 2D editor; Hunyuan inference is separate",
-    "Cross-device storage sync is not provided."
+    "Cross-device storage sync is not provided.",
+    "Repeated fresh launches crashed before tools became ready. Startup is not reliable."
   ],
   "browser_reload_persistence": "passed: full browser reload, fresh guest boot, list/open/inspect through official personal Copilot",
   "reload_sha256": "1067329a52eec1b7e24615c218e1ea315b6080788e5370176120c6eefeec6ce9",
@@ -50,8 +51,16 @@
   "display_idle_fix": {
     "baseline_timeout_seconds": 600,
     "fixed_timeout_seconds": 0,
-    "startup_flags": "-s 0 -dpms",
-    "fresh_sdk_boot_and_input": "passed",
-    "browser_idle_acceptance": "pending new runtime launch"
+    "startup_flags": "original display startup restored; idle behavior configured through X11 after app readiness",
+    "fresh_sdk_boot_and_input": "passed with post-start X11 settings and timeout 0",
+    "browser_idle_acceptance": "not reached: native startup crashed"
+  },
+  "installed_extension_version": "0.1.2",
+  "startup_stability": {
+    "background_cold_start": "one segmentation fault before bridge readiness",
+    "foreground_retry": "segmentation fault before bridge readiness",
+    "baseline_startup_with_post_ready_idle_configuration": "segmentation fault before bridge readiness",
+    "core_device_events_retry": "segmentation fault before bridge readiness; workaround removed",
+    "current_status": "blocked by repeated native startup segmentation fault; earlier functional acceptance is historical evidence, not current startup reliability"
   }
 }
