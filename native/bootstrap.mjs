@@ -37,10 +37,12 @@ try {
     const paint=async()=>{if(painting)return;painting=true;try{const f=await vm.readFrame();if(f)ctx.putImageData(new ImageData(f.data,f.width,f.height),0,0);}catch(error){byId('copilot-status').textContent=error.message;}finally{painting=false;requestAnimationFrame(paint);}};
     requestAnimationFrame(paint);
     const point=event=>{const box=canvas.getBoundingClientRect(),scale=Math.min(box.width/canvas.width,box.height/canvas.height);return [(event.clientX-box.left-(box.width-canvas.width*scale)/2)/scale,(event.clientY-box.top-(box.height-canvas.height*scale)/2)/scale];};
-    canvas.addEventListener('pointermove',event=>{const [x,y]=point(event);vm.evdev.moveTo(x,y);});
-    canvas.addEventListener('pointerdown',event=>{canvas.focus();canvas.setPointerCapture(event.pointerId);vm.evdev.tabletButton(sdk.domButtonToLinux(event.button),true);event.preventDefault();});
+    // The SDK's absolute pointer accepts 0..1, rather than pixel coordinates.
+    const movePointer=event=>{const [x,y]=point(event);vm.evdev.moveTo((x+.5)/canvas.width,(y+.5)/canvas.height);};
+    canvas.addEventListener('pointermove',movePointer);
+    canvas.addEventListener('pointerdown',event=>{canvas.focus();canvas.setPointerCapture(event.pointerId);movePointer(event);vm.evdev.tabletButton(sdk.domButtonToLinux(event.button),true);event.preventDefault();});
     canvas.addEventListener('pointerup',event=>{vm.evdev.tabletButton(sdk.domButtonToLinux(event.button),false);event.preventDefault();});
-    canvas.addEventListener('wheel',event=>{vm.evdev.tabletWheel(Math.sign(event.deltaY));event.preventDefault();},{passive:false});
+    canvas.addEventListener('wheel',event=>{vm.evdev.tabletWheel(-Math.sign(event.deltaY));event.preventDefault();},{passive:false});
     for(const [eventType,down] of [['keydown',true],['keyup',false]])canvas.addEventListener(eventType,event=>{const code=sdk.domCodeToLinux(event.code);if(code){vm.evdev.key(code,down);event.preventDefault();}});
     canvas.addEventListener('blur',()=>vm.evdev.releaseAll());
     byId('copilot-status').textContent='GIMP is starting. Waiting for its image tools…';
@@ -53,6 +55,7 @@ try {
   byId('import').onclick=()=>byId('image-upload').click();
   byId('image-upload').onchange=async event=>{
    const file=event.target.files[0];if(!file)return;
+   byId('import').disabled=true;byId('copilot-status').textContent='Opening '+file.name+'…';
    try{
     if(file.size>32*1024*1024)throw Error('Choose an image smaller than 32 MiB for this experimental runtime.');
     const mem=new sdk.MemoryFs();mem.writeFile('/image',new Uint8Array(await file.arrayBuffer()));
@@ -60,8 +63,9 @@ try {
     try{const name=file.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-90);const path='/home/user/projects/import-'+crypto.randomUUID()+'-'+name;
      const result=await vm.exec('cp',['/mnt/image-upload/image',path],{user:'root'});if(result.exitCode)throw Error(result.stderr);
      await adapter.call({type:'open_image',params:{file_path:path}});await vm.sync();
+     byId('copilot-status').textContent='Opened '+file.name+'.';
     }finally{await mounted.unmount();}
-   }catch(error){byId('copilot-status').textContent='Open failed: '+error.message;}finally{event.target.value='';}
+   }catch(error){byId('copilot-status').textContent='Open failed: '+error.message;}finally{event.target.value='';byId('import').disabled=false;}
   };
  }
 }catch(error){status.textContent=error.message;byId('start').disabled=true;}
