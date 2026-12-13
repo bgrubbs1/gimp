@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-13",
+  "host": "local browser test over an existing private SSH tunnel",
+  "application_runs_on": "client device",
+  "application_hosted_on": "owned test host; static files only",
+  "native_interface_rendered": true,
+  "public_jpeg_opened": true,
+  "pointer_coordinates_corrected_and_dialog_closed": true,
+  "official_copilot_acceptance": "pending public candidate deployment",
+  "browser_xcf_roundtrip": "pending",
+  "sdk_xcf_roundtrip": "passed",
+  "production_ready": false
+}

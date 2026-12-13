@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "bytes": 381116416,
+  "chunkBytes": 8388608,
+  "sha256": "309199e1d944c733d6fcb8a45cbc63678db7c6f4a0ade32dc24bd6f3da741e4f",
+  "parts": [
+    {
+      "file": "root-000.bin",
+      "bytes": 8388608,
+      "sha256": "78da89441f46f8d8812fff8f84fa7f1b046503e14ecfcaf7e494e674ae81db42"
+    },
+    {
+      "file": "root-001.bin",
+      "bytes": 8388608,
+      "sha256": "680f92d82707912ce2d1e5a4453a16c24f8d900b60a94d03d3dae6c7615266ed"
+    },
+    {
+      "file": "root-002.bin",
+      "bytes": 8388608,
+      "sha256": "308c79d7ddae3e427363c7c9b261eb020b9e7923a98b1f4e0348ca6ddef68cd7"
+    },
+    {
+      "file": "root-003.bin",
+      "bytes": 8388608,
+      "sha256": "39d1bae42454276295822a9d6c6cb7a48fb7368cc74823df7a8d609bdf5669f0"
+    },
+    {
+      "file": "root-004.bin",
+      "bytes": 8388608,
+      "sha256": "1afdbcaddc328591b1338b31495779d1fbed7c123a941a455509d5023f9d81ec"
+    },
+    {
+      "file": "root-005.bin",
+      "bytes": 8388608,
+      "sha256": "f37adfa98172b510fdd85bd6c0d2cd8158e7cb8054abdc5d4b94babb1ba4ec30"
+    },
+    {
+      "file": "root-006.bin",
+      "bytes": 8388608,
+      "sha256": "2fa1772a90ee286cefdabe6ab35bbac7dc3395cb81302648e926c298de05eb25"
+    },
+    {
+      "file": "root-007.bin",
+      "bytes": 8388608,
+      "sha256": "51ae2603a8946f346642234dd34ddb22de0f0a3b42be206c76b20c7e1b477512"
+    },
+    {
+      "file": "root-008.bin",
+      "bytes": 8388608,
+      "sha256": "34cd73f836e2f70787f6c855a57636ce24b3cc05db78b2cc6035b42cd31c7d77"
+    },
+    {
+      "file": "root-009.bin",
+      "bytes": 8388608,
+      "sha256": "0b040fc4f84ff8f00ac2bd8f531b33d30e6206c16bee8c7b73bd6d6dfb29964f"
+    },
+    {
+      "file": "root-010.bin",
+      "bytes": 8388608,
+      "sha256": "0b27d2328100acbacc9bbb8d9af0e045341ae6bdfa977349170fc8f6d7d24e14"
+    },
+    {
+      "file": "root-011.bin",
+      "bytes": 8388608,
+      "sha256": "98630459a28f69c1fde53e30470ba3c1520fc2868b2a70e97e4baadcc6408663"
+    },
+    {
+      "file": "root-012.bin",
+      "bytes": 8388608,
+      "sha256": "3505d1c102991efb8ec04a15cb77b792bb978902ea5a9aa60cb01ab9ffbbe670"
+    },
+    {
+      "file": "root-013.bin",
+      "bytes": 8388608,
+      "sha256": "4533a82790dd92933c00390c77ce7a396ad8a87e828f0b2c6effc56471384357"
+    },
+    {
+      "file": "root-014.bin",
+      "bytes": 8388608,
+      "sha256": "b8baf496840d0aaed9beab6bf59ab2f677e8e34307f9ec20af513cf5e52c2127"
+    },
+    {
+      "file": "root-015.bin",
+      "bytes": 8388608,
+      "sha256": "819a592987eb05f547b00c9bae1287cf1c9f986f7bdf6dd982153c1817e36ad1"
+    },
+    {
+      "file": "root-016.bin",
+      "bytes": 8388608,
+      "sha256": "58a45e3ad5b35eea6214e8f4457e578ff8867f03467862b08138f2e14560f78c"
+    },
+    {
+      "file": "root-017.bin",
+      "bytes": 8388608,
+      "sha256": "3e0e58a13c89902062e0b4f7cb24434f62be0d24385d2ef4334948d62a3deba6"
+    },
+    {
+      "file": "root-018.bin",
+      "bytes": 8388608,
+      "sha256": "57e84d5e1429f6eaa68b709979a312f3ae88c0f2db036abce1352caa9ed5c5b6"
+    },
+    {
+      "file": "root-019.bin",
+      "bytes": 8388608,
+      "sha256": "97f1611e829ea8aa87d9a54f07354427e0aa247dd2c2c62ca660e54f54261671"
+    },
+    {
+      "file": "root-020.bin",
+      "bytes": 8388608,
+      "sha256": "a7db62a1324142f97743617db9cf7c5b00ce9702f741a951dbd0c7f25b48fc45"
+    },
+    {
+      "file": "root-021.bin",
+      "bytes": 8388608,
+      "sha256": "e4d1264d1e6a47188f9d8fd75405d0fc4b1a1a7125d58b5dff191da7c2a79585"
+    },
+    {
+      "file": "root-022.bin",
+      "bytes": 8388608,
+      "sha256": "bf208eb18fe85e6e661cf4b4163f5b09dc546fbf221c11c5ec898479e18507e5"
+    },
+    {
+      "file": "root-023.bin",
+      "bytes": 8388608,
+      "sha256": "78d4781af22376a67ed58846334a761f6aa0d0f6c5f691c7d94c18610aede834"
+    },
+    {
+      "file": "root-024.bin",
+      "bytes": 8388608,
+      "sha256": "0340e1d5d455aa85fab22f75143f652f48c8103764661008d259abe0318f227a"
+    },
+    {
+      "file": "root-025.bin",
+      "bytes": 8388608,
+      "sha256": "729b2023dfb3e1c6cf82755bd3e6a21276595431e35d51a0804e5866871e7e17"
+    },
+    {
+      "file": "root-026.bin",
+      "bytes": 8388608,
+      "sha256": "988bf03ebd46732d3590e0455766563a3922d7ea13f9bcd23b405c7c1dbc961e"
+    },
+    {
+      "file": "root-027.bin",
+      "bytes": 8388608,
+      "sha256": "a5f5242cd2d40edcf99177aad7e9bde760357d823334e351443a66606e04e5ce"
+    },
+    {
+      "file": "root-028.bin",
+      "bytes": 8388608,
+      "sha256": "2082434bd6ef9a2facc097f955ed4160dcea1652e43bf178c8e0a7b6b1d744a0"
+    },
+    {
+      "file": "root-029.bin",
+      "bytes": 8388608,
+      "sha256": "382b795d8afef8c75258a9e60844608c8fa1864e895ae1e6a724adc1ba9c661b"
+    },
+    {
+      "file": "root-030.bin",
+      "bytes": 8388608,
+      "sha256": "def4b5e190912d24a0f2080d469e2845e4ab71742cffa1d19258f2f554a0c910"
+    },
+    {
+      "file": "root-031.bin",
+      "bytes": 8388608,
+      "sha256": "696c8611bda64a3a3e3bc4a51bb2c3b87463509ff00658ca8717827b4a2324e5"
+    },
+    {
+      "file": "root-032.bin",
+      "bytes": 8388608,
+      "sha256": "d97ff51180ba1f31117e043955c5c674a623a0161f54e6bd311b2a88b7bfe750"
+    },
+    {
+      "file": "root-033.bin",
+      "bytes": 8388608,
+      "sha256": "63e8a80acd075f82d6670f07a75dfcc105ed33717332a27f1d252a43fd4f3fbe"
+    },
+    {
+      "file": "root-034.bin",
+      "bytes": 8388608,
+      "sha256": "435aea841781f349b12948d8a80c33bd8d58a92948e9dfcc36ec9f84135d6f78"
+    },
+    {
+      "file": "root-035.bin",
+      "bytes": 8388608,
+      "sha256": "2dcb39223f3f01b4715388c99af148a34109470253bb39395d3749e1f126f069"
+    },
+    {
+      "file": "root-036.bin",
+      "bytes": 8388608,
+      "sha256": "2adda0b03c1f93cff605f7af8002ee3ff5203e869989b120755a71627c74dd72"
+    },
+    {
+      "file": "root-037.bin",
+      "bytes": 8388608,
+      "sha256": "b40bc65d341b0bb80bf8f4c0bfd664a32434325f8b4d2bd75f6b1ec38f64f4e1"
+    },
+    {
+      "file": "root-038.bin",
+      "bytes": 8388608,
+      "sha256": "33c077636d6bef4ec7ebcb874993f6f1dad3fc86488584e5619a7e9494a3b752"
+    },
+    {
+      "file": "root-039.bin",
+      "bytes": 8388608,
+      "sha256": "ea9d89f41b40d5824fa582a4e2993c3193c7bf0084a1d0d683c584145b889a3f"
+    },
+    {
+      "file": "root-040.bin",
+      "bytes": 8388608,
+      "sha256": "3874021740d671d210e77c4558479e21e43c81e62ccf93c14b6cbc567cc9e273"
+    },
+    {
+      "file": "root-041.bin",
+      "bytes": 8388608,
+      "sha256": "340d1fe63c7caedfa48673afbe4ef11db723a46d7ecd0eb7aada6e25326ee3df"
+    },
+    {
+      "file": "root-042.bin",
+      "bytes": 8388608,
+      "sha256": "05dffdf6765d4dfab8af59930cfb2891c1bdcf10f4f79732d190b4d74bc36d64"
+    },
+    {
+      "file": "root-043.bin",
+      "bytes": 8388608,
+      "sha256": "1d515e3483cd871f9bea290ec5cd8b21b105cc48b40c9bc18113abd3050a7c0c"
+    },
+    {
+      "file": "root-044.bin",
+      "bytes": 8388608,
+      "sha256": "9a317176d6c1ad75a00c15765ac65453761e1464b32e5bacdd13ba547b9a30f1"
+    },
+    {
+      "file": "root-045.bin",
+      "bytes": 3629056,
+      "sha256": "5f6403e890226039b8eaea571d13736cad0b9ccc25f37ebf7976ce2a059758de"
+    }
+  ],
+  "gimp": "3.0.4-3+deb13u11",
+  "unkernel": "0.3.0-261211-8c60aa6",
+  "guestNetwork": false
+}
