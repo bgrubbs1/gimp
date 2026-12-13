@@ -44,7 +44,7 @@ try {
     const run=async script=>{const r=await vm.exec('sh',['-c',script],{user:'root'});if(r.exitCode)throw Error(String(r.stderr||r.stdout).slice(-1000));return r;};
     await run('mkdir -p /home/user/projects; Xorg :0 -nolisten tcp >/tmp/xorg.log 2>&1 &');
     await run('DISPLAY=:0 openbox >/tmp/openbox.log 2>&1 &');
-    await run('DISPLAY=:0 GDK_CORE_DEVICE_EVENTS=1 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
+    await run('DISPLAY=:0 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
     canvas.hidden=false;byId('launch').hidden=true;byId('launch').style.display='none';
     let painting=false;
     const paint=async()=>{if(painting)return;painting=true;try{const f=await vm.readFrame();if(f)ctx.putImageData(new ImageData(f.data,f.width,f.height),0,0);}catch(error){byId('copilot-status').textContent=error.message;}finally{painting=false;requestAnimationFrame(paint);}};
@@ -60,7 +60,16 @@ try {
     canvas.addEventListener('blur',()=>vm.evdev.releaseAll());
     byId('copilot-status').textContent='GIMP is starting. Waiting for its image tools…';
     const deadline=Date.now()+600000;let ready=false;
-    while(Date.now()<deadline){try{const r=await adapter.call({type:'check_server'});if(r.running){ready=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,1500));}
+    let nextLogCheck=0;
+    while(Date.now()<deadline){
+     try{const r=await adapter.call({type:'check_server'});if(r.running){ready=true;break;}}catch{}
+     if(Date.now()>=nextLogCheck){
+      nextLogCheck=Date.now()+15000;
+      const log=await vm.exec('sh',['-c','tail -c 4096 /tmp/gimp.log'],{user:'root'});
+      if(String(log.stdout).includes('gimp: fatal error:'))throw Error('GIMP crashed during startup. Open Startup details for the native error log. Reload to retry; saved projects remain in browser storage.');
+     }
+     await new Promise(resolve=>setTimeout(resolve,1500));
+    }
     if(!ready)throw Error('GIMP started but its tools did not become ready within ten minutes. Reload to retry.');
     // Configure idle behavior after the native display and GIMP are running.
     const awake=await vm.exec('python3',['-c',`import ctypes

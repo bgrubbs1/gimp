@@ -1,5 +1,7 @@
 # GIMP browser editor
 
+**Current startup blocker:** repeated fresh browser launches ended in a native GIMP segmentation fault before tools became ready. Earlier photo editing, XCF save/reopen and reload-persistence tests passed, but startup is not reliable. This remains experimental and is not ready for routine use.
+
 Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot photo import, window vision, layer editing and XCF save/change/reopen and full-browser-reload persistence passed, with matching file fingerprints. The main website opens this independent client-side runtime. [Verification receipt](../native/verification/browser-status.json).
 
 ```mermaid
