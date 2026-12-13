@@ -1,7 +1,7 @@
 // Usage: installGimpBridge(window, document).start(adapter) after native startup.
 const EDITOR_ORIGIN = /^https:\/\/[a-z0-9]+\.assets\.github\.dev$/;
 const ID = /^[a-f0-9-]{36}$/;
-const OPS = new Set(['inspect', 'screenshot', 'python', 'projects', 'save', 'open']);
+const OPS = new Set(['inspect', 'screenshot', 'python', 'projects', 'save', 'open', 'import']);
 
 export function installGimpBridge(win, doc) {
   const button = doc.getElementById('connect-copilot');
@@ -80,7 +80,7 @@ try:
 finally:s.close()
 `;
 
-export function createGimpAdapter({vm, canvas, crypto}) {
+export function createGimpAdapter({vm, canvas, crypto, MemoryFs, fetchImage = fetch}) {
   const exec = async code => {
     const result = await vm.exec('python3', ['-c', code], {user:'root'});
     if (result.exitCode) throw Error(String(result.stderr || result.stdout).slice(-2000));
@@ -98,7 +98,33 @@ p=pathlib.Path(${JSON.stringify(file)})
 with p.open('rb') as f:
  if not f.read(9).startswith(b'gimp xcf '):raise RuntimeError('Saved file is not an XCF project')
 print(json.dumps({'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}))`));
-  return {call, async request(operation, input) {
+  const importImage = async (bytes, name) => {
+    if (!(bytes instanceof Uint8Array) || !bytes.length || bytes.length > 32*1024*1024) throw Error('Choose an image between 1 byte and 32 MiB.');
+    const sha256 = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const path=PROJECTS+'/import-'+crypto.randomUUID()+'-'+name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-90);
+    const mem=new MemoryFs(); mem.writeFile('/image',bytes);
+    const mounted=await vm.mount('/mnt/image-upload',mem,{readOnly:true});
+    try {
+      const result=await vm.exec('cp',['/mnt/image-upload/image',path],{user:'root'});
+      if(result.exitCode)throw Error(result.stderr || 'Image copy failed.');
+      const copied=(await exec(`import hashlib
+print(hashlib.sha256(open(${JSON.stringify(path)},'rb').read()).hexdigest())`)).trim();
+      if(copied!==sha256)throw Error('Imported image checksum mismatch.');
+      await call({type:'open_image',params:{file_path:path}}); await vm.sync();
+      return {name,bytes:bytes.length,sha256,image:await call({type:'get_image_metadata'})};
+    } finally { await mounted.unmount(); }
+  };
+  return {call, importImage, async request(operation, input) {
+    if(operation==='import') {
+      if(input.name!=='public-duck.jpg')throw Error('Unknown public sample. Use Open image for your own photos.');
+      const response=await fetchImage(new URL('./samples/public-duck.jpg',import.meta.url),{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
+      if(!response.ok)throw Error('Public sample download failed: '+response.status);
+      const bytes=new Uint8Array(await response.arrayBuffer());
+      const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      if(hash!=='d5a4bf466265ad6abed79a622bb2db634920250bfcd647c3e0aa26f82e2af423')throw Error('Public sample checksum mismatch.');
+      return importImage(bytes,input.name);
+    }
+
     if (operation === 'inspect') return {image:await call({type:'get_image_metadata'})};
     if (operation === 'python') {
       if (typeof input.code !== 'string' || !input.code.length || input.code.length > 16000) throw Error('Python must contain 1 to 16000 characters.');

@@ -33,7 +33,12 @@ vm.runInNewContext(fs.readFileSync(`${__dirname}/extension.js`, 'utf8'), {
 });
 extension.exports.activate({ subscriptions: [] });
 open(); open(); assert.equal(createCount, 1); assert.equal(revealCount, 1);
-assert.equal(tools.size, 6);
+assert.equal(tools.size, 7);
+const manifest=JSON.parse(fs.readFileSync(`${__dirname}/package.json`));
+for(const name of ['browser_gimp_save','browser_gimp_open']) {
+ const pattern=manifest.contributes.languageModelTools.find(t=>t.name===name).inputSchema.properties.name.pattern;
+ assert(new RegExp(pattern).test('photo-test.xcf')); assert(!new RegExp(pattern).test('photo-test.blend'));
+}
 const script = html.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/)[1];
 const channel = script.match(/const channel = '([^']+)'/)[1];
 const forwarded = [], childMessages = [], source = { postMessage: (...args) => childMessages.push(args) };
@@ -43,7 +48,7 @@ vm.runInNewContext(script, {
   document: { getElementById: id => elements[id] }, window: { addEventListener: (_type, handler) => { windowReceive = handler; } },
   acquireVsCodeApi: () => ({ postMessage: message => forwarded.push(message) }),
 });
-assert.equal(elements.gimp.src, 'https://bgrubbs1.github.io/gimp/native/?editor=0.1.0');
+assert.equal(elements.gimp.src, 'https://bgrubbs1.github.io/gimp/native/?editor=0.1.1');
 elements.gimp.onload(); assert.equal(childMessages[0][1], 'https://bgrubbs1.github.io');
 const event = { origin: 'https://bgrubbs1.github.io', source, data: { type: 'gimp-bridge-connection', channel, connected: true } };
 windowReceive({ ...event, origin: 'https://other.test' });
@@ -75,5 +80,5 @@ assert.equal(childMessages.length, 3);
   await receive({ type: 'show-copilot' }); assert(commands.some(args => args[0] === 'workbench.action.chat.open'));
   open(); assert.equal(createCount, 2);
   extension.exports.deactivate();
-  console.log('PASS: six official tools, origin/channel checks, request/results, images, confirmation, disconnect and Chat');
+  console.log('PASS: seven official tools, origin/channel checks, request/results, images, confirmation, disconnect and Chat');
 })().catch(error => { console.error(error); process.exitCode = 1; });

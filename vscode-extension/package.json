@@ -2,7 +2,7 @@
   "name": "gimp-browser-editor",
   "displayName": "GIMP Browser Editor",
   "description": "Control isolated browser GIMP from official personal Copilot.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "bgrubbs1",
   "license": "GPL-3.0-or-later",
   "engines": {
@@ -91,7 +91,7 @@
         "toolReferenceName": "browserGIMPProjects",
         "displayName": "List Browser GIMP Projects",
         "userDescription": "List Browser GIMP Projects",
-        "modelDescription": "List .blend projects saved in this browser origin. These are browser files, not repository or Codespace files.",
+        "modelDescription": "List XCF projects saved in this browser origin. These are browser files, not repository or Codespace files.",
         "canBeReferencedInPrompt": true,
         "icon": "$(preview)",
         "when": "gimpBrowser.connected",
@@ -106,7 +106,7 @@
         "toolReferenceName": "browserGIMPSave",
         "displayName": "Save Browser GIMP Project",
         "userDescription": "Save Browser GIMP Project",
-        "modelDescription": "Save the current document to this browser project store as SVG. Existing names need overwrite=true.",
+        "modelDescription": "Save the current image to browser project storage as XCF. Existing names need overwrite=true.",
         "canBeReferencedInPrompt": true,
         "icon": "$(preview)",
         "when": "gimpBrowser.connected",
@@ -115,7 +115,7 @@
           "properties": {
             "name": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.blend$",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.xcf$",
               "description": "Project file name ending in .xcf, without folders."
             },
             "overwrite": {
@@ -134,7 +134,7 @@
         "toolReferenceName": "browserGIMPOpen",
         "displayName": "Open Browser GIMP Project",
         "userDescription": "Open Browser GIMP Project",
-        "modelDescription": "Open a saved SVG from this browser project store. Replaces unsaved document changes; ask before replacing important work.",
+        "modelDescription": "Open a saved XCF from browser project storage as another image. Preserve existing images.",
         "canBeReferencedInPrompt": true,
         "icon": "$(preview)",
         "when": "gimpBrowser.connected",
@@ -143,8 +143,33 @@
           "properties": {
             "name": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.blend$",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}\\.xcf$",
               "description": "Project file name ending in .xcf, without folders."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "browser_gimp_import",
+        "toolReferenceName": "browserGIMPImport",
+        "displayName": "Import Public Photo in Browser GIMP",
+        "userDescription": "Import a public sample photo",
+        "modelDescription": "Import the published public duck photo directly, without transcribing image bytes in Python or base64. Returns verified SHA256, dimensions and layer metadata. Currently supports public-duck.jpg only. For personal photos use the Open image button.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(file-media)",
+        "when": "gimpBrowser.connected",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "public-duck.jpg"
+              ]
             }
           },
           "required": [
