@@ -44,7 +44,7 @@ try {
     const run=async script=>{const r=await vm.exec('sh',['-c',script],{user:'root'});if(r.exitCode)throw Error(String(r.stderr||r.stdout).slice(-1000));return r;};
     await run('mkdir -p /home/user/projects; Xorg :0 -nolisten tcp >/tmp/xorg.log 2>&1 &');
     await run('DISPLAY=:0 openbox >/tmp/openbox.log 2>&1 &');
-    await run('DISPLAY=:0 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
+    await run('DISPLAY=:0 GDK_CORE_DEVICE_EVENTS=1 GEGL_THREADS=1 GEGL_USE_OPENCL=no gimp --no-splash >/tmp/gimp.log 2>&1 &');
     canvas.hidden=false;byId('launch').hidden=true;byId('launch').style.display='none';
     let painting=false;
     const paint=async()=>{if(painting)return;painting=true;try{const f=await vm.readFrame();if(f)ctx.putImageData(new ImageData(f.data,f.width,f.height),0,0);}catch(error){byId('copilot-status').textContent=error.message;}finally{painting=false;requestAnimationFrame(paint);}};
