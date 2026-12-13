@@ -1,6 +1,6 @@
 # GIMP browser editor
 
-Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot photo import, window vision, layer editing and XCF save/change/reopen passed, with matching file fingerprints. The existing root launcher remains unchanged. [Verification receipt](native/verification/browser-status.json).
+Independent GIMP interface with official personal Copilot tools. The experimental client-side runtime candidate is published at https://bgrubbs1.github.io/gimp/native/. Its full interface, public JPEG import and native pointer controls were verified in a browser. Official personal Copilot photo import, window vision, layer editing and XCF save/change/reopen and full-browser-reload persistence passed, with matching file fingerprints. The main website opens this independent client-side runtime. [Verification receipt](native/verification/browser-status.json).
 
 ```mermaid
 flowchart LR
